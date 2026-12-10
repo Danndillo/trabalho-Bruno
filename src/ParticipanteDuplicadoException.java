@@ -1,4 +1,4 @@
-public class ParticipanteDuplicadoException extends RuntimeException {
+public class ParticipanteDuplicadoException extends Exception {
   public ParticipanteDuplicadoException(String message) {
     super(message);
   }

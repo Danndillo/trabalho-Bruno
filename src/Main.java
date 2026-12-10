@@ -1,24 +1,30 @@
 public class Main {
 
+    public static void cadastroAuxiliar(GerenciadorParticipantes g, Participante p){
+        try {
+            g.addParticipante(p);
+        } catch (ParticipanteDuplicadoException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
     public static void main(String[] args) {
 
         GerenciadorParticipantes gerenciadorParticipantes = new GerenciadorParticipantes();
-        Participante[] participantesCadastrar = new Participante[5];
 
-        participantesCadastrar[0] = new Participante(2025200001, 26, "Amélia");
-        participantesCadastrar[1] = new Participante(2025200002, 32, "Glória");
-        participantesCadastrar[2] = new Participante(2025200003, 18, "Lennon");
-        participantesCadastrar[3] = new Participante(2025200004, 22, "Donato");
-        participantesCadastrar[4] = new Participante(2025200005, 27, "Melina");
+        Participante p1 = new Participante(2025200001, 26, "Amélia");
+        Participante p2 = new Participante(2025200002, 32, "Glória");
+        Participante p3 = new Participante(2025200003, 18, "Lennon");
+        Participante p4 = new Participante(2025200004, 22, "Donato");
+        Participante p5 = new Participante(2025200005, 27, "Melina");
 
         //Cadastro padrão de 5 participantes diferentes
-        for(Participante p : participantesCadastrar) {
-            try {
-                gerenciadorParticipantes.addParticipante(p);
-            } catch (ParticipanteDuplicadoException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+
+        cadastroAuxiliar(gerenciadorParticipantes,p1);
+        cadastroAuxiliar(gerenciadorParticipantes,p2);
+        cadastroAuxiliar(gerenciadorParticipantes,p3);
+        cadastroAuxiliar(gerenciadorParticipantes,p4);
+        cadastroAuxiliar(gerenciadorParticipantes,p5);
 
         System.out.println("Tentativa de adicionar um participante com matrícula inválida:");
         try {

@@ -10,7 +10,7 @@ public class GerenciadorParticipantes {
             participantes.add(p);
             participantesOrdem.add(p);
         } else
-            throw new ParticipanteDuplicadoException("Participante já cadastrado!");
+            throw new ParticipanteDuplicadoException("Participante com matricula inválida (duplicada)!");
     }
 
     public HashSet<Participante> getParticipantes() {
@@ -38,8 +38,6 @@ public class GerenciadorParticipantes {
     }
 
     public TreeSet<Participante> getParticipantesOrdemNatural() {
-        TreeSet<Participante> ordem = new TreeSet<>();
-        ordem.addAll(participantes);
-        return ordem;
+        return new TreeSet<>(participantes);
     }
 }
